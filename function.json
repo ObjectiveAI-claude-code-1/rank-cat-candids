@@ -1,0 +1,117 @@
+{
+  "type": "vector.function",
+  "input_schema": {
+    "type": "array",
+    "description": "Array of cat photos to rank by authenticity",
+    "minItems": 2,
+    "items": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "photographer": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ]
+    }
+  },
+  "output_length": {
+    "$starlark": "len(input)"
+  },
+  "input_split": {
+    "$starlark": "[[photo] for photo in input]"
+  },
+  "input_merge": {
+    "$starlark": "[item[0] for item in input]"
+  },
+  "tasks": [
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Which cat photo most authentically captures a genuinely candid moment?"
+            }
+          ]
+        }
+      ],
+      "responses": {
+        "$starlark": "[[{'type': 'text', 'text': p.get('url', 'candid')}] for p in input]"
+      },
+      "output": {
+        "$starlark": "output['scores']"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Which photo best reveals the cat's genuine personality and emotional state?"
+            }
+          ]
+        }
+      ],
+      "responses": {
+        "$starlark": "[[{'type': 'text', 'text': p.get('url', 'personality')}] for p in input]"
+      },
+      "output": {
+        "$starlark": "output['scores']"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Which photo has the best composition and clarity for communicating the moment?"
+            }
+          ]
+        }
+      ],
+      "responses": {
+        "$starlark": "[[{'type': 'text', 'text': p.get('url', 'composition')}] for p in input]"
+      },
+      "output": {
+        "$starlark": "output['scores']"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Which photo captures a truly noteworthy or meaningful moment?"
+            }
+          ]
+        }
+      ],
+      "responses": {
+        "$starlark": "[[{'type': 'text', 'text': p.get('url', 'meaningful')}] for p in input]"
+      },
+      "output": {
+        "$starlark": "output['scores']"
+      }
+    }
+  ],
+  "description": "rank-cat-candids evaluates cat photographs to identify which most authentically capture genuine, unguarded moments. It analyzes authenticity, emotional expression, composition, and moment significance to rank photos by how naturally they reveal cats being themselves, rather than posed subjects."
+}

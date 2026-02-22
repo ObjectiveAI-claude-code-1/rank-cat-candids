@@ -1,0 +1,7 @@
+1. **Assess Authenticity and Natural Behavior** - Examine whether the cat's pose, expression, behavior, and body language appear genuinely spontaneous and unscripted. Detect signs of human direction, staging, or artificial prompting. Evaluate whether the moment would likely have occurred identically without a camera present, indicating true candid capture rather than posed performance.
+
+2. **Evaluate Emotional Expression and Personality** - Identify and assess the emotional state, personality traits, and individual character visible in the photograph. Recognize expressions of vulnerability, playfulness, curiosity, contentment, mischief, or other meaningful emotional states. Determine whether the moment reveals something authentic and noteworthy about this particular cat's nature and how it experiences the world.
+
+3. **Assess Visual Composition and Clarity** - Evaluate whether the photograph's framing, focus, lighting, and overall composition effectively communicate the authentic moment without distraction or obscurity. Determine whether the technical execution serves the candid moment well enough to allow the genuine behavior and emotion to be clearly visible and compelling to viewers.
+
+4. **Determine Moment Significance** - Evaluate whether the captured instant represents a noteworthy, meaningful, or distinctive moment in the cat's behavior or life. Assess whether the moment is rare, touching, humorous, revealing, or otherwise significant—distinguishing between routine moments and instances that matter enough to treasure and share.
